@@ -1,0 +1,58 @@
+<!--
+    SharePoint Poll - Content Editor Web Part Snippet
+    SharePoint On-Premises 2019 / Subscription Edition Compatible
+    
+    USAGE:
+    1. Upload this HTML file to a SharePoint library (e.g., Site Assets)
+    2. Upload the js and css folders to the same library
+    3. Add a Content Editor Web Part to your page
+    4. Set the Content Link to point to this HTML file
+    
+    @version 1.0.0
+    @version 1.0.0
+-->
+
+<!-- Poll Container -->
+<div id="sp-poll-container" class="sp-poll-wrapper"></div>
+
+<!-- Poll Styles -->
+<style>
+/* Wrapper styles for Content Editor Web Part */
+.sp-poll-wrapper {
+    padding: 0;
+    margin: 0;
+}
+
+/* Hide Content Editor Web Part chrome if needed */
+.ms-WPBody > .sp-poll-wrapper {
+    margin: -10px;
+}
+</style>
+
+<link rel="stylesheet" href="../css/poll.css">
+
+<!-- Poll Scripts -->
+<script src="../js/config.js"></script>
+<script src="../js/pollService.js"></script>
+<script src="../js/components.js"></script>
+<script src="../js/pollApp.js"></script>
+
+<!-- Initialize Poll -->
+<script>
+(function() {
+    'use strict';
+    
+    // Configuration
+    var pollConfig = {
+        containerId: 'sp-poll-container',
+        language: 'en',
+        showLanguageToggle: true
+    };
+    
+    // Initialize when ready
+    SPPoll.ready(function() {
+        SPPoll.App.init(pollConfig);
+    });
+    
+})();
+</script>

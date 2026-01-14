@@ -1,0 +1,77 @@
+<!--
+    SharePoint Poll - Arabic (RTL) Configuration Example
+    SharePoint On-Premises 2019 / Subscription Edition Compatible
+    
+    This template demonstrates Arabic-first RTL configuration.
+    
+    @version 1.0.0
+    @version 1.0.0
+-->
+
+<!-- Poll Container with RTL -->
+<div id="sp-poll-container" dir="rtl"></div>
+
+<!-- Poll Styles -->
+<link rel="stylesheet" href="~sitecollection/SiteAssets/SPPoll/css/poll.css">
+
+<!-- Poll Scripts -->
+<script src="~sitecollection/SiteAssets/SPPoll/js/config.js"></script>
+<script src="~sitecollection/SiteAssets/SPPoll/js/pollService.js"></script>
+<script src="~sitecollection/SiteAssets/SPPoll/js/components.js"></script>
+<script src="~sitecollection/SiteAssets/SPPoll/js/pollApp.js"></script>
+
+<!-- Initialize Poll with Arabic -->
+<script>
+(function() {
+    'use strict';
+    
+    SPPoll.ready(function() {
+        
+        // Initialize with Arabic as default language
+        SPPoll.App.init({
+            containerId: 'sp-poll-container',
+            // Set Arabic as the default language (enables RTL)
+            language: 'ar',
+            // Show language toggle to allow switching to English
+            showLanguageToggle: true,
+            // Custom Arabic-focused texts (optional)
+            customTexts: {
+                webPartTitle: { 
+                    en: 'Poll', 
+                    ar: 'استطلاع الرأي' 
+                },
+                submitButtonText: { 
+                    en: 'Submit Vote', 
+                    ar: 'إرسال التصويت' 
+                },
+                loadingMessage: { 
+                    en: 'Loading poll...', 
+                    ar: 'جاري تحميل الاستطلاع...' 
+                },
+                noQuestionsMessage: { 
+                    en: 'No active polls at this time.', 
+                    ar: 'لا توجد استطلاعات نشطة في الوقت الحالي.' 
+                },
+                alreadyVotedMessage: { 
+                    en: 'You have already participated in this poll.', 
+                    ar: 'لقد شاركت بالفعل في هذا الاستطلاع.' 
+                },
+                selectOptionMessage: { 
+                    en: 'Please select an option before submitting.', 
+                    ar: 'يرجى اختيار خيار قبل الإرسال.' 
+                },
+                thankYouMessage: { 
+                    en: 'Thank you for participating!', 
+                    ar: 'شكراً لمشاركتك!' 
+                },
+                resultsTitle: { 
+                    en: 'Results', 
+                    ar: 'النتائج' 
+                }
+            }
+        });
+        
+    });
+    
+})();
+</script>

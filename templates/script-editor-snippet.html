@@ -1,0 +1,86 @@
+<!--
+    SharePoint Poll - Script Editor Web Part Snippet
+    SharePoint On-Premises 2019 / Subscription Edition Compatible
+    
+    USAGE:
+    1. Upload the js and css folders to a SharePoint library (e.g., Site Assets)
+    2. Copy this snippet into a Script Editor Web Part
+    3. Update the asset paths to match your library location
+    
+    @version 1.0.0
+    @version 1.0.0
+-->
+
+<!-- Poll Container -->
+<div id="sp-poll-container"></div>
+
+<!-- Poll Styles -->
+<link rel="stylesheet" href="~sitecollection/SiteAssets/SPPoll/css/poll.css">
+
+<!-- Poll Scripts -->
+<script src="~sitecollection/SiteAssets/SPPoll/js/config.js"></script>
+<script src="~sitecollection/SiteAssets/SPPoll/js/pollService.js"></script>
+<script src="~sitecollection/SiteAssets/SPPoll/js/components.js"></script>
+<script src="~sitecollection/SiteAssets/SPPoll/js/pollApp.js"></script>
+
+<!-- Initialize Poll -->
+<script>
+(function() {
+    'use strict';
+    
+    // Wait for DOM and SharePoint context to be ready
+    SPPoll.ready(function() {
+        
+        // Initialize the Poll Application
+        SPPoll.App.init({
+            // Container element ID
+            containerId: 'sp-poll-container',
+            
+            // Language: 'en' for English, 'ar' for Arabic
+            // Arabic enables RTL layout automatically
+            language: 'en',
+            
+            // Show/hide the language toggle button
+            showLanguageToggle: true,
+            
+            // Custom text overrides (optional)
+            // Uncomment and modify as needed:
+            /*
+            customTexts: {
+                webPartTitle: { 
+                    en: 'Employee Poll', 
+                    ar: 'استطلاع الموظفين' 
+                },
+                submitButtonText: { 
+                    en: 'Vote Now', 
+                    ar: 'صوت الآن' 
+                }
+            },
+            */
+            
+            // Custom theme overrides (optional)
+            // Uncomment and modify as needed:
+            /*
+            customTheme: {
+                primaryColor: '#0078d4',
+                chartColors: ['#0078d4', '#28a745', '#ffc107', '#dc3545']
+            }
+            */
+        });
+        
+    });
+    
+})();
+</script>
+
+<!-- 
+    ALTERNATIVE: Using data attributes for configuration
+    Replace the script above with this simpler approach:
+-->
+<!--
+<div id="sp-poll-container" 
+     data-auto-init="true" 
+     data-language="en" 
+     data-show-language-toggle="true">
+</div>
+-->

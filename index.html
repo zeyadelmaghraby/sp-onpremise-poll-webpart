@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+    SharePoint Poll Solution - Main HTML Template
+    SharePoint On-Premises 2019 / Subscription Edition Compatible
+    
+    This file can be used as:
+    1. Content for Script Editor Web Part
+    2. Content for Content Editor Web Part
+    3. Custom HTML page in SharePoint
+    
+    @version 1.0.0
+    @version 1.0.0
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SharePoint Poll</title>
+    
+    <!-- Tailwind CSS CDN (for development/preview) -->
+    <!-- In production, use the compiled poll.css file -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Poll Custom Styles -->
+    <link rel="stylesheet" href="css/poll.css">
+</head>
+<body class="bg-gray-100 min-h-screen py-8">
+
+    <!-- Poll Container -->
+    <!-- The poll will be rendered inside this element -->
+    <div id="sp-poll-container" 
+         data-auto-init="true" 
+         data-language="en" 
+         data-show-language-toggle="true">
+        <!-- Poll content will be dynamically inserted here -->
+    </div>
+
+    <!-- Poll JavaScript Files -->
+    <!-- Load in order: config -> service -> components -> app -->
+    <script src="js/config.js"></script>
+    <script src="js/pollService.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/pollApp.js"></script>
+
+    <!-- Optional: Manual Initialization Example -->
+    <!--
+    <script>
+        // Remove data-auto-init from container to use manual init
+        SPPoll.ready(function() {
+            SPPoll.App.init({
+                containerId: 'sp-poll-container',
+                language: 'en', // 'en' or 'ar'
+                showLanguageToggle: true,
+                // Custom texts (optional)
+                customTexts: {
+                    webPartTitle: { en: 'Company Poll', ar: 'استطلاع الشركة' }
+                }
+            });
+        });
+    </script>
+    -->
+
+</body>
+</html>
